@@ -1,0 +1,19 @@
+tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaaxxx"
+user_ocid        = "ocid1.user.oc1..aaaaaaaaxxx"
+fingerprint      = "xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx:xx"
+private_key_path = "C:/Users/YOUR_USERNAME/.oci/oci_api_key.pem"
+region           = "ap-hyderabad-1"
+compartment_ocid = "ocid1.tenancy.oc1..aaaaaaaaxxx"
+
+# Ubuntu 24.04 Minimal ARM64 image OCID for ap-hyderabad-1
+image_ocid = "ocid1.image.oc1.ap-hyderabad-1.aaaaaaaaucbtrhfdq3kdrfn2x2tz73uc3wgutd6k7ibt4eq7rh33gr47ltpa"
+
+ssh_public_key = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAI... coolify-oracle-hyderabad"
+
+allowed_admin_ips = ["203.0.113.10/32"]
+
+instance_name   = "coolify-server"
+ocpus           = 1
+memory_gbs      = 6
+boot_volume_gbs = 50
+data_volume_gbs = 150
