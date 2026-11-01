@@ -1,0 +1,66 @@
+#cloud-config
+write_files:
+  - path: /usr/local/sbin/prepare-coolify-data-disk.sh
+    owner: root:root
+    permissions: "0750"
+    content: |
+      #!/usr/bin/env bash
+      set -Eeuo pipefail
+      exec > >(tee -a /var/log/prepare-coolify-data-disk.log) 2>&1
+      echo "Waiting for the attached 150 GB OCI data volume..."
+      DATA_DEV=""
+      for attempt in $(seq 1 90); do
+        ROOT_SOURCE="$(findmnt -n -o SOURCE / | sed 's/[0-9]*$//')"
+        while read -r name type; do
+          [ "$type" = "disk" ] || continue
+          DEV="/dev/$name"
+          [ -b "$DEV" ] || continue
+          SIZE_BYTES="$(blockdev --getsize64 "$DEV" 2>/dev/null || echo 0)"
+          if [ "$SIZE_BYTES" -ge 145000000000 ] && [ "$SIZE_BYTES" -le 160000000000 ] && [ "$DEV" != "$ROOT_SOURCE" ]; then
+            DATA_DEV="$DEV"
+            break
+          fi
+        done < <(lsblk -dn -o NAME,TYPE)
+        [ -n "$DATA_DEV" ] && break
+        sleep 10
+      done
+      if [ -z "$DATA_DEV" ]; then
+        echo "ERROR: Cannot identify 150 GB disk; refusing to format."
+        exit 1
+      fi
+      COUNT=0
+      while read -r name type; do
+        [ "$type" = "disk" ] || continue
+        DEV="/dev/$name"
+        [ -b "$DEV" ] || continue
+        SIZE_BYTES="$(blockdev --getsize64 "$DEV" 2>/dev/null || echo 0)"
+        if [ "$SIZE_BYTES" -ge 145000000000 ] && [ "$SIZE_BYTES" -le 160000000000 ]; then
+          COUNT=$((COUNT + 1))
+        fi
+      done < <(lsblk -dn -o NAME,TYPE)
+      if [ "$COUNT" -ne 1 ]; then
+        echo "ERROR: Expected exactly one matching data disk; found $COUNT. Refusing to format."
+        exit 1
+      fi
+      FS_TYPE="$(blkid -o value -s TYPE "$DATA_DEV" || true)"
+      if [ -z "$FS_TYPE" ]; then
+        mkfs.ext4 -F -m 0 "$DATA_DEV"
+      elif [ "$FS_TYPE" != "ext4" ]; then
+        echo "ERROR: Existing filesystem '$FS_TYPE' found. Refusing to overwrite."
+        exit 1
+      fi
+      DATA_UUID="$(blkid -o value -s UUID "$DATA_DEV")"
+      mkdir -p /data
+      grep -q "UUID=$DATA_UUID" /etc/fstab || echo "UUID=$DATA_UUID /data ext4 defaults,nofail,x-systemd.device-timeout=120 0 2" >> /etc/fstab
+      mountpoint -q /data || mount /data
+      mkdir -p /data/docker
+      chmod 0711 /data /data/docker
+      mkdir -p /etc/docker
+      if [ ! -f /etc/docker/daemon.json ]; then
+        printf '{\n  "data-root": "/data/docker"\n}\n' > /etc/docker/daemon.json
+      elif ! grep -q '"data-root"' /etc/docker/daemon.json; then
+        echo "WARNING: Existing Docker daemon.json found; merge data-root=/data/docker before installing Coolify."
+      fi
+      echo "SUCCESS: Data disk mounted at /data; Docker data-root prepared at /data/docker."
+runcmd:
+  - [bash, -lc, "/usr/local/sbin/prepare-coolify-data-disk.sh"]
