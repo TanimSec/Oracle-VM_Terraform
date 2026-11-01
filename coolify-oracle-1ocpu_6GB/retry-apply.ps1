@@ -1,4 +1,9 @@
-$terraformExe = "C:\Terraform\terraform.exe"
+$terraformCmd = Get-Command terraform -ErrorAction SilentlyContinue
+if ($terraformCmd) {
+    $terraformExe = $terraformCmd.Source
+} else {
+    $terraformExe = "C:\Soft\Terraform\terraform_1.17.1_windows_amd64\terraform.exe"
+}
 $attempt = 1
 
 # Prevent Windows from going to sleep while this script is running
