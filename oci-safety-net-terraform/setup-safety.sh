@@ -241,3 +241,4 @@ echo " - Budget: $BUDGET_AMOUNT (Monthly)"
 echo " - Alerts: Sent to $ALERT_EMAIL at 80%, 100%, and Forecast"
 echo " - Auto-Stop: Activated for all instances on 100% spend"
 echo "=========================================================="
+

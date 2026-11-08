@@ -7,3 +7,4 @@ region           = "ap-mumbai-1"
 
 budget_amount = 1
 alert_email   = "you@example.com"
+
