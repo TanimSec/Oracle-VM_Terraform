@@ -1,0 +1,2 @@
+{"tool": "manage_task", "input_summary": {"Action": "kill", "TaskId": "a91ff491-a508-4418-a69d-c1dffa375fb8/task-167"}, "fingerprint": "5d420e781c7a9712", "error": "", "timestamp": "2026-11-09T03:57:04.767449+00:00"}
+{"tool": "manage_task", "input_summary": {"Action": "kill", "TaskId": "a91ff491-a508-4418-a69d-c1dffa375fb8/task-265"}, "fingerprint": "87e05ac32efbdc01", "error": "", "timestamp": "2026-11-09T04:26:28.971402+00:00"}

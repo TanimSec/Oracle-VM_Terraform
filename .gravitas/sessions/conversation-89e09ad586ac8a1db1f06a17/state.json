@@ -1,0 +1,32 @@
+{
+  "phase": "recon",
+  "completed_criteria": [],
+  "pending_criteria": [],
+  "files_touched": [],
+  "known_failures": [
+    {
+      "tool": "manage_task",
+      "input_summary": {
+        "Action": "kill",
+        "TaskId": "a91ff491-a508-4418-a69d-c1dffa375fb8/task-167"
+      },
+      "fingerprint": "5d420e781c7a9712",
+      "error": "",
+      "timestamp": "2026-11-09T03:57:04.767449+00:00"
+    },
+    {
+      "tool": "manage_task",
+      "input_summary": {
+        "Action": "kill",
+        "TaskId": "a91ff491-a508-4418-a69d-c1dffa375fb8/task-265"
+      },
+      "fingerprint": "87e05ac32efbdc01",
+      "error": "",
+      "timestamp": "2026-11-09T04:26:28.971402+00:00"
+    }
+  ],
+  "last_successful_action": null,
+  "next_action": null,
+  "last_updated": "2026-11-09T04:46:04.596799+00:00",
+  "read_files": []
+}

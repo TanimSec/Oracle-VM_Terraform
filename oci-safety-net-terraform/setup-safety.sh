@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+\#!/usr/bin/env bash
 # ==============================================================================
 # OCI 1-Click Budget Safety Net Setup (Mumbai / Any OCI Account)
 # Fully automated setup for:
