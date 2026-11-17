@@ -1,0 +1,17 @@
+# Copy to terraform.tfvars (gitignored) and fill in.
+tenancy_ocid     = "ocid1.tenancy.oc1..aaaa..."
+user_ocid        = "ocid1.user.oc1..aaaa..."
+fingerprint      = "aa:bb:cc:..."
+private_key_path = "C:/Users/<you>/.oci/oci_api_key.pem"
+region           = "ap-hyderabad-1" # your HOME region
+
+alert_emails = ["you@example.com"]
+
+# Money already spent THIS month before arming (Billing > Budgets / Cost
+# Analysis). Thresholds this month are measured on top of it. Leave empty/0
+# if nothing was spent. Also used to re-arm after the kill switch fired.
+prior_spend_month  = "2026-11"
+prior_spend_amount = 0
+
+kill_threshold = 0.10 # stop everything at 10 cents
+warn_threshold = 0.01 # email at the first cent
