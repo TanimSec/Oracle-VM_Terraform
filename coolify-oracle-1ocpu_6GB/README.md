@@ -33,7 +33,7 @@ Copy `terraform.tfvars.example` to `terraform.tfvars`, then:
 - Replace `YOUR_WINDOWS_USERNAME` with your Windows profile folder name.
 - Replace `image_ocid` with the Canonical Ubuntu 24.04 Minimal **aarch64/ARM64** image OCID from `ap-hyderabad-1`.
 - Confirm the tenancy/user OCIDs and fingerprint are for the second account.
-- Confirm `203.0.113.10/32` is still the intended trusted admin network. It permits the entire /24 range, not only two individual addresses.
+- Set `allowed_admin_ips` to your own public address, such as `203.0.113.10/32`. A `/24` would let in 256 addresses.
 
 Keep `terraform.tfvars` private. It contains account identifiers and configuration.
 

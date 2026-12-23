@@ -38,7 +38,6 @@ variable "ssh_public_key" {
 variable "allowed_admin_ips" {
   description = "Public IPv4 CIDRs allowed to access SSH and Coolify admin UI"
   type        = list(string)
-  default     = ["203.0.113.10/32"]
 }
 
 variable "instance_name" {

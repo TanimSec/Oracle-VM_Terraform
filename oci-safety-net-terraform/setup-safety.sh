@@ -9,7 +9,7 @@
 #   5. OCI Event Rule (Tripwire connecting Budget Alert -> Function)
 # ==============================================================================
 
-ALERT_EMAIL="${1:you@example.com}"
+ALERT_EMAIL="${1:?Usage: ./setup-safety.sh you@example.com 1}"
 BUDGET_AMOUNT="${2:-1}"
 APP_NAME="budget-safety-app"
 FN_NAME="stop-all-vms"
